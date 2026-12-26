@@ -1,7 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
-  Link,
   createRootRouteWithContext,
   useRouter,
   HeadContent,
@@ -10,30 +9,10 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { Lost } from "@/components/landing/lost";
+import { SITE } from "@/lib/seo";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-
-function NotFoundComponent() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
@@ -78,14 +57,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "HarshJeen InfoTech" },
-      { name: "description", content: "The company behind thoughtfully built digital products." },
-      { property: "og:title", content: "HarshJeen InfoTech" },
-      {
-        property: "og:description",
-        content: "The company behind thoughtfully built digital products.",
-      },
+      // Every real page sets its own title, so this one only ever shows on the 404.
+      { title: "Page not found · HarshJeen InfoTech" },
+      { name: "description", content: "There is no page at this address." },
+      { property: "og:site_name", content: "HarshJeen InfoTech" },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: `${SITE}/art/share.jpg` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: "HarshJeen InfoTech, over a painted hillside with a laptop beneath a tree",
+      },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -93,7 +76,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -101,10 +86,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Instrument+Serif:ital@1&family=Inter:opsz,wght@32,700&family=Lilita+One&display=swap",
       },
     ],
+    // Vercel serves this once Web Analytics is on for the project. It counts visits without cookies.
+    scripts: import.meta.env.PROD ? [{ src: "/_vercel/insights/script.js", defer: true }] : [],
   }),
   shellComponent: RootShell,
   component: RootComponent,
-  notFoundComponent: NotFoundComponent,
+  notFoundComponent: Lost,
   errorComponent: ErrorComponent,
 });
 

@@ -6,28 +6,18 @@ import { Pane } from "@/components/landing/pane";
 import { PinkyPromise } from "@/components/landing/pinky-promise";
 import { Scene } from "@/components/landing/scene";
 import { Shelf } from "@/components/landing/shelf";
+import { SmallPrint } from "@/components/landing/small-print";
 import { ThreeInches } from "@/components/landing/three-inches";
 import { Button } from "@/components/ui/button";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "HarshJeen InfoTech — Thoughtfully built, together." },
-      {
-        name: "description",
-        content:
-          "HarshJeen InfoTech is the parent company behind Three Inches Tall, Pane, Pinky Promise and more. Try our products on the page, and meet founder Prarthan Agarwal.",
-      },
-      { property: "og:title", content: "HarshJeen InfoTech — Thoughtfully built, together." },
-      {
-        property: "og:description",
-        content:
-          "The company behind Three Inches Tall, Pane, Pinky Promise and more. Try them right on the page.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    seo(
+      "/",
+      "HarshJeen InfoTech — Thoughtfully built, together.",
+      "HarshJeen InfoTech is the parent company behind Three Inches Tall, Pane, Pinky Promise and more. Try our products on the page, and meet founder Prarthan Agarwal.",
+    ),
   component: Index,
 });
 
@@ -113,10 +103,7 @@ function Index() {
         <Scene dusk alt="" />
         <div className="page-container dusk-copy">
           <p className="dusk-line">One home. Many possibilities.</p>
-          <div className="dusk-meta">
-            <span>© 2026 HarshJeen InfoTech</span>
-            <span>GSTIN 24GNXPP5076B1ZI</span>
-          </div>
+          <SmallPrint />
         </div>
       </footer>
     </div>
