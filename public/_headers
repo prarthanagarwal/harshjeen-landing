@@ -1,0 +1,7 @@
+# These names carry no hash, so keep them for a day and refresh in the background.
+/art/*
+  cache-control: public, max-age=86400, stale-while-revalidate=604800
+/work/*
+  cache-control: public, max-age=86400, stale-while-revalidate=604800
+/icons/*
+  cache-control: public, max-age=86400, stale-while-revalidate=604800

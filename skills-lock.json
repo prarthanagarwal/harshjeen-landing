@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "compress-video": {
+      "commit": "aa105343f9ccae65615280001bad00d18de6d882",
+      "computedHash": "60411698d15bc4c8e5df0255431a81969d6d1f25c603d4622fc869516e0351d6",
+      "skillPath": "skills/compress-video/SKILL.md",
+      "source": "pixel-point/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
